@@ -27,6 +27,10 @@ class Logic(QMainWindow, Ui_StudentPortfolio):
         self.submitButton.clicked.connect(self.submit)
         self.clear_Button.clicked.connect(self.clear_inputs)
 
+        self.subject_button_group = QButtonGroup(self)
+        self.subject_button_group.addButton(self.math_radioButton)
+        self.subject_button_group.addButton(self.science_radioButton)
+        self.subject_button_group.addButton(self.language_arts_radioButton)
 
         self.attempt_inputs = []
 
@@ -96,9 +100,10 @@ class Logic(QMainWindow, Ui_StudentPortfolio):
 
         self.number_attempts_input.clear()
 
-        self.math_radioButton.setChecked(False)
-        self.science_radioButton.setChecked(False)
-        self.language_arts_radioButton.setChecked(False)
+        self.subject_button_group.setExclusive(False)
+        for button in self.subject_button_group.buttons():
+            button.setChecked(False)
+        self.subject_button_group.setExclusive(True)
 
         for label, box in self.attempt_inputs:
             self.dynamic_input_layout.removeWidget(label)

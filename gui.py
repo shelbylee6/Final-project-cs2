@@ -10,7 +10,25 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 
 class Ui_StudentPortfolio(object):
-    def setupUi(self, StudentPortfolio):
+    """
+    Defines the UI layout and widget configuration for the Student Portfolio application.
+
+    This class contains all the necessary code to initialize and configure widgets,
+    layouts, and styling for the Student Portfolio main window. Logic and event handling
+    is in a separate class that uses this UI.
+    """
+    def setupUi(self, StudentPortfolio) -> None:
+        """
+        Sets up the Student Portfolio window and widgets.
+
+        This method initializes the main window's size constraints, palette,
+        widget arrangement, and other properties. It is automatically called
+        when the UI is loaded.
+
+        :param StudentPortfolio: The QMainWindow instance that will host this UI.
+        :type StudentPortfolio: QtWidgets.QMainWindow
+        :return: None
+        """
         StudentPortfolio.setObjectName("StudentPortfolio")
         StudentPortfolio.resize(550, 600)
         StudentPortfolio.setMinimumSize(QtCore.QSize(550, 600))
